@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stats.osom.site/sitemap.xml

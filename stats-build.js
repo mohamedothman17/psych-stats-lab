@@ -77,7 +77,7 @@ function labBuild(){
  step();
 }
 /* ========== SHARE SCALE: direct link + Google Forms + collect responses ========== */
-const PUBLIC_URL="https://mohamedothman17.github.io/psych-stats-lab/";
+const PUBLIC_URL="https://stats.osom.site/";
 const QKEY="statlab-lastQ";
 const b64e=u8=>{let bin="";for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 const b64d=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);return Uint8Array.from(bin,c=>c.charCodeAt(0))};

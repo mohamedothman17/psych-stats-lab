@@ -603,7 +603,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* admin entry points stay hidden until admin.js confirms an admin (same rule as in admin.js, needed before it loads) */
 body:not(.is-admin) [data-go="admin"],body:not(.is-admin) [data-m="admin"],body:not(.is-admin) a[href="#admin"],body:not(.is-admin) button[onclick="go('admin')"]{display:none!important}
 </style>
-<link rel="stylesheet" href="osom.css?v=44b7297ac3">
+<link rel="stylesheet" href="osom.css?v=e0b390edbd">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0A1314">
 <link rel="canonical" href="https://stats.osom.site/"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "مختبر الإحصاء النفسي — OSOM", "url": "https://stats.osom.site/", "inLanguage": "ar", "description": "معمل عربي لتعلّم الإحصاء النفسي: الاختبارات، حجم العينة والقوة، قراءة مخرجات SPSS، وكتابة النتايج.", "publisher": {"@id": "https://osom.site/#org"}}, {"@type": "EducationalOrganization", "@id": "https://osom.site/#org", "name": "OSOM — أوسوم", "url": "https://osom.site/", "founder": {"@type": "Person", "name": "Mohamed Othman"}}]}</script></head>
 <body>
@@ -668,7 +668,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
    days move into S.studied from the points history and the last visit, and the streak fields are dropped. */
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function migrateDays(o){o.studied=o.studied&&typeof o.studied==="object"?o.studied:{};Object.keys(o.hist||{}).forEach(k=>{if(o.hist[k]>0&&/^\d{4}-\d{2}-\d{2}$/.test(k))o.studied[k]=1});if(typeof o.last==="string"){const m=o.last.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)o.studied[m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0")]=1}delete o.streak;delete o.last;return o}
-migrateDays(S);
+{const had="streak" in S||"last" in S;migrateDays(S);if(had)save()}
 function monthDays(o,now){const pre=dkey(now||new Date()).slice(0,8);return Object.keys(((o||S).studied)||{}).filter(k=>k.startsWith(pre)).length}
 function bestMonth(o){const m={};Object.keys(((o||S).studied)||{}).forEach(k=>{const x=k.slice(0,7);m[x]=(m[x]||0)+1});return Math.max(0,...Object.values(m))}
 function daysWord(n){return n===1?"يوم واحد":n===2?"يومين":n<=10?n+" أيام":n+" يوم"}
@@ -798,7 +798,7 @@ window.addEventListener("hashchange",route);
 function setTab(t){$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t))}
 $$(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 /* Lazy chunks: route code, lesson text and shared modules load on first use; the loader keeps execution order. */
-const CHUNK_SRC={lessons:"stats-lessons.js?v=8ea4eb3d",labs:"stats-labs.js?v=1907b74d",spss:"stats-spss.js?v=1c8e81e7",build:"stats-build.js?v=73fb87fd",config:"firebase-config.js?v=eda8311d",account:"account.js?v=6482d36b",privacy:"privacy.js?v=2298d6fa",visits:"visits.js?v=e2a383fb",exam:"stats-exam.js?v=55ac3a71",audience:"audience.js?v=00c14371",constructs:"constructs.js?v=daa0e288",destrieux:"destrieux.js?v=ddb32acb",neuro:"stats-neuro.js?v=df252a82",know:"know.js?v=54693d08",tests:"tests.js?v=aa601b82",reward:"reward.js?v=96e1373e",thesis:"stats-thesis.js?v=08dd84c0",admin:"admin.js?v=418b5a90",gsap:"vendor/anim/gsap.min.js",strig:"vendor/anim/ScrollTrigger.min.js",split:"vendor/anim/SplitText.min.js",lenis:"vendor/anim/lenis.min.js",motion:"stats-motion.js?v=5e8ded52"};
+const CHUNK_SRC={lessons:"stats-lessons.js?v=3dfa9f4d",labs:"stats-labs.js?v=1907b74d",spss:"stats-spss.js?v=1c8e81e7",build:"stats-build.js?v=73fb87fd",config:"firebase-config.js?v=eda8311d",account:"account.js?v=6482d36b",privacy:"privacy.js?v=2298d6fa",visits:"visits.js?v=e2a383fb",exam:"stats-exam.js?v=55ac3a71",audience:"audience.js?v=00c14371",constructs:"constructs.js?v=daa0e288",destrieux:"destrieux.js?v=ddb32acb",neuro:"stats-neuro.js?v=df252a82",know:"know.js?v=54693d08",tests:"tests.js?v=aa601b82",reward:"reward.js?v=96e1373e",thesis:"stats-thesis.js?v=08dd84c0",admin:"admin.js?v=418b5a90",gsap:"vendor/anim/gsap.min.js",strig:"vendor/anim/ScrollTrigger.min.js",split:"vendor/anim/SplitText.min.js",lenis:"vendor/anim/lenis.min.js",motion:"stats-motion.js?v=5e8ded52"};
 const CHUNKS={},CHUNK_OK={};
 function loadChunk(src){return CHUNKS[src]||(CHUNKS[src]=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.async=false;sc.onload=res;sc.onerror=()=>{delete CHUNKS[src];sc.remove();rej(new Error("load "+src))};document.head.appendChild(sc)}))}
 const needChunks=names=>Promise.all(names.map(n=>loadChunk(CHUNK_SRC[n]).then(()=>{CHUNK_OK[n]=1})));

@@ -560,7 +560,7 @@ function startQuiz(qs,opt={}){
  function finish(){clearInterval(window._tm);const n=qs.length,pct=score/n;const xp=score*10+(pct===1?20:0);addXp(xp);S.quizzes++;save();
   opt.onDone&&opt.onDone(score,n,(Date.now()-t0)/1000);
   ovIn.innerHTML=`<div class="result"><div style="font-size:54px">${pct===1?"🏆":pct>=.6?"🎉":"💪"}</div><h2>${pct===1?"علامة كاملة!":pct>=.6?"أحسنت!":"استمر في المحاولة"}</h2>
-  <div class="tiles"><div class="tile" style="--c:var(--good)"><small>الصحيح</small><b>${score}/${n}</b></div><div class="tile" style="--c:var(--gold)"><small>النقاط</small><b>+${xp}</b></div><div class="tile" style="--c:var(--orange)"><small>أطول سلسلة</small><b>${best}</b></div></div>
+  <div class="tiles"><div class="tile" style="--c:var(--good)"><small>الصحيح</small><b>${score}/${n}</b></div><div class="tile" style="--c:var(--gold)"><small>النقاط</small><b>+${xp}</b></div><div class="tile" style="--c:var(--orange)"><small>أكبر عدد صح ورا بعض</small><b>${best}</b></div></div>
   ${pct<.6&&!opt.exam?`<p class="muted">تحتاج 60% على الأقل لإكمال الدرس.</p>`:""}
   ${wrong.length?`<details class="steps" style="width:100%;text-align:start"><summary>راجع أخطاءك (${wrong.length})</summary>${wrong.map(q=>`<p><b>${q.q}</b><br>✔ ${q.o[q.a]}<br><span class="muted">${q.w||""}</span></p>`).join("")}</details>`:""}
   <div class="row" style="justify-content:center"><button class="btn" id="rdone">متابعة</button>${wrong.length?`<button class="btn ghost" id="rwrong">أعد الأسئلة الخاطئة</button>`:""}</div></div>`;

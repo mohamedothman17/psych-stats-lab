@@ -528,11 +528,11 @@ function renderLesson(id){
  L.sec.forEach((s,k)=>{const r=S.read[id].includes(k);h+=`<div class="sec ${r?"read":""} ${k===0?"open":""}" data-k="${k}"><button aria-expanded="${k===0}"><span class="ck">${ICON.check}</span><span class="t">${s[0]}</span><span class="arr">${ICON.arr}</span></button><div class="body prose" ${k===0?"":"hidden"}>${s[1]}</div></div>`});
  h+=`<div class="lfoot"><button class="btn gold" id="qBtn">اختبر نفسك (${L.quiz.length} أسئلة)</button>${nx?`<button class="btn ghost" onclick="go('lesson/${nx.id}')">التالي ←</button>`:""}${pv?`<button class="btn ghost" onclick="go('lesson/${pv.id}')">→ السابق</button>`:""}</div>`;
  view.innerHTML=h;
- const mark=k=>{if(!S.read[id].includes(k)){S.read[id].push(k);save()}$(`.sec[data-k="${k}"]`).classList.add("read")};
+ const mark=k=>{if(!S.read[id].includes(k)){S.read[id].push(k);save();studyDay()}$(`.sec[data-k="${k}"]`).classList.add("read")};
  mark(0);
  $$(".sec>button").forEach(b=>b.onclick=()=>{const s=b.parentElement,open=!s.classList.contains("open");s.classList.toggle("open",open);b.setAttribute("aria-expanded",open);s.querySelector(".body").hidden=!open;if(open)mark(+s.dataset.k)});
  $("#expAll").onclick=()=>{const all=$$(".sec").every(s=>s.classList.contains("open"));$$(".sec").forEach(s=>{s.classList.toggle("open",!all);s.querySelector("button").setAttribute("aria-expanded",!all);s.querySelector(".body").hidden=all;if(!all)mark(+s.dataset.k)});$("#expAll").textContent=all?"افتح كل الأقسام":"اطوِ كل الأقسام"};
- $("#qBtn").onclick=()=>startQuiz(L.quiz.map(q=>({...arr2q(q),src:L.t})),{title:L.t,onDone:(sc,n)=>{const prev=S.done[id]?.score||0;if(sc/n>=0.6){S.done[id]={score:Math.max(prev,sc)};save();renderBar();syncProgress()}}});
+ $("#qBtn").onclick=()=>startQuiz(L.quiz.map(q=>({...arr2q(q),src:L.t})),{title:L.t,onDone:(sc,n)=>{const prev=S.done[id]?.score||0;if(sc/n>=0.6){S.done[id]={score:Math.max(prev,sc)};save();renderBar();syncProgress()};if(sc/n>=0.8)needChunks(["reward"]).then(()=>REWARD.sync(true),()=>{})}});
 }
 function renderAll(){
  let h=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="back" style="margin:0" onclick="go('path')">${ICON.back} الدروس</button><button class="btn sm ghost" onclick="window.print()">طباعة / حفظ PDF</button></div><div class="lhead"><h2>كل الدروس في صفحة واحدة</h2><p class="muted" style="margin:0">${LESSONS.length} درسًا مفتوحة بالكامل للمراجعة السريعة.</p></div>`;

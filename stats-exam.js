@@ -229,7 +229,7 @@
 
   /* ---------- styles + routing ---------- */
   var css = '.ex-wrap{display:grid;gap:12px}.ex-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ex-head h2{margin:0}.ex-head .grow{flex:1}' +
-    '.ex-badge{background:linear-gradient(90deg,#fb923c,#f43f5e);color:#1c0a02;font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px}' +
+    '.ex-badge{background:var(--gold-wash,#FBF0D6);color:var(--gold-ink,#7A5E1A);font-weight:600;border-radius:4px;padding:2px 10px;font-size:14px}' +
     '.ex-seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ex-seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer}.ex-seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}' +
     '.ex-q summary{cursor:pointer;list-style:none}.ex-q summary::-webkit-details-marker{display:none}.ex-opts{font-size:14px;margin-top:4px}.ex-tags{display:flex;gap:6px;margin-top:6px}.ex-tags span{font-size:12px;background:var(--gray-soft);border-radius:6px;padding:1px 8px;color:var(--muted)}' +
     '.ex-ans,.ex-a{margin-top:8px;background:var(--teal-soft);border-inline-start:3px solid var(--teal);border-radius:8px;padding:8px 12px;font-size:15px}.ex-hide .ex-a{display:none}' +

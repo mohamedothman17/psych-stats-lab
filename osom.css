@@ -103,8 +103,6 @@ a{color:var(--brand);text-underline-offset:.22em;text-decoration-thickness:1px}
 .bar :focus-visible{outline-color:var(--gold-400)}
 .acct-btn,.acct-btn:not(.guest){background:var(--people)!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:8px!important;width:40px;height:40px}
 .acct-btn.guest{background:transparent!important;color:var(--rail-ink-2)!important;border:1px solid var(--rail-line)!important;box-shadow:none!important}
-.bar .back-osom{color:var(--rail-ink-3);font-size:.84rem;text-decoration:none;white-space:nowrap}
-.bar .back-osom:hover{color:var(--rail-ink)}
 
 /* ---------- tabs: the lab's instrument switch, re-cut in OSOM ---------- */
 .tabs{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:4px}
@@ -121,7 +119,6 @@ a{color:var(--brand);text-underline-offset:.22em;text-decoration-thickness:1px}
   .tab[aria-selected="true"]::after{top:-5px;bottom:auto}
   .tabs :focus-visible{outline-color:var(--gold-400)}
   .brand .lockup,.brand .labname{display:none}
-  .bar .back-osom{display:none}
 }
 @media (max-width:680px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{background:var(--rail-on-bg);color:var(--rail-on)}}
 @media (max-width:420px){.bar .in{gap:6px;padding-inline:10px}.stat{padding:4px 8px;font-size:14px}}
@@ -280,7 +277,7 @@ textarea,input[type=number],input[type=text],select,.search{border:1px solid var
 .rw-card .src{font-size:.78rem;color:#9AA8A4;direction:ltr;text-align:left}
 .rw-card button{justify-self:start;margin-top:6px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;min-height:40px;padding:0 16px;font-weight:600}
 .rw-card :focus-visible{outline-color:var(--accent)}
-.rw-sv{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;color:var(--ink-2);background:var(--surface)}
+.rw-sv{display:block;width:100%;max-width:720px;height:auto;border:1px solid var(--line);border-radius:8px;color:var(--ink-2);background:var(--surface)}
 .rw-leg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--ink-2)}
 .rw-leg i{display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:-1px}
 .rw-leg b{font-family:var(--mono);font-weight:500;color:var(--ink)}
@@ -313,3 +310,4 @@ body .kn-opt:hover,body .kn-opt:focus-visible,body .ts-opt:hover,body .ts-opt:fo
 /* the formulas library (laws.js): its run button is the page's gold action; seen items are done, in faience */
 body .lw-run button{background:var(--accent);border-color:var(--accent);color:var(--on-accent);border-radius:8px}
 body .lw-item.seen .lw-n{background:var(--brand);color:var(--on-brand)}
+#rwT:empty,#rwR:empty{display:none}
